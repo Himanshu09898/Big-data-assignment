@@ -1,0 +1,53 @@
+{
+    "name": "OPENFDA_PIPELINE",
+    "objectId": "b712c1e9-1f4c-4f5f-8b93-0c4f7e2f11d1",
+    "properties": {
+        "activities": [
+            {
+                "name": "Ingest_OpenFDA_Notebook",
+                "type": "TridentNotebook",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "typeProperties": {
+                    "notebookId": "YOUR-NOTEBOOK-ID-HERE",
+                    "workspaceId": "YOUR-WORKSPACE-ID-HERE"
+                }
+            },
+            {
+                "name": "Notify_Email",
+                "type": "Office365Email",
+                "dependsOn": [
+                    {
+                        "activity": "Ingest_OpenFDA_Notebook",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "typeProperties": {
+                    "to": "your_email@euruni.edu",
+                    "subject": "OpenFDA Pipeline Run Completed",
+                    "body": "<p>Your OpenFDA data ingestion and cleaning have completed successfully.</p>"
+                },
+                "externalReferences": {
+                    "connection": "YOUR-OFFICE365-CONNECTION-ID"
+                }
+            }
+        ],
+        "lastModifiedByObjectId": "YOUR-USER-OBJECT-ID",
+        "lastPublishTime": "2025-12-08T12:47:06Z"
+    }
+}
